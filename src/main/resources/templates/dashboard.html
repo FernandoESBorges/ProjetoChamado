@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-br">
+
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <title>Dashboard - Sistema de Chamados</title>
+    <!-- CSS principal do sistema -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- CSS específico do dashboard -->
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+
+<body>
+    
+    <header class="topo">
+        <img class="logo-unincor" src="/img/logo2.png" alt="Logo Unincor">
+    </header>
+
+    <div class="container">
+
+        <div th:fragment="dashboard(titulo, conteudo)" class="menu-lateral">
+            <button>Menu</button>
+            <ul>
+                <div class="menu-label">Geral</div>
+                <a class="nav-link" th:classappend="${active=='home' ? ' active' : ''}" th:href="@{/}">
+                    
+                    <div class="menu-label">Cadastros</div>
+                    <a class="nav-link" th:classappend="${active=='chamado' ? ' active' : ''}"
+                        th:href="@{/chamados-site/novo}">
+                        <span>Abrir Chamado</span></br>
+                    </a>
+
+            </ul>
+        </div>
+
+
+        <!-- Conteúdo principal -->
+        <div class="conteudo">
+
+            <!-- 🔹 Painel de Status -->
+            <div class="painel-status">
+                <div class="status-card aberto">
+                    <h3>ABERTO</h3>
+                    <span th:text="${abertos}">0</span>
+                </div>
+                <div class="status-card em-andamento">
+                    <h3>EM ANDAMENTO</h3>
+                    <span th:text="${andamento}">0</span>
+                </div>
+                <div class="status-card finalizado">
+                    <h3>FINALIZADO</h3>
+                    <span th:text="${finalizados}">0</span>
+                </div>
+                <div class="status-card cancelado">
+                    <h3>CANCELADO</h3>
+                    <span th:text="${cancelados}">0</span>
+                </div>
+            </div>
+
+            <!-- 🔹 Barra de pesquisa -->
+            <div class="barra-pesquisa">
+                <input type="text" placeholder="Pesquisar">
+                <button>🔍</button>
+            </div>
+
+            <!-- 🔹 Tabela de chamados -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código ⬇</th>
+                        <th>Nome</th>
+                        <th>Título</th>
+                        <th>Status</th>
+                        <th>Atribuído</th>
+                        <th>Opções</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="chamado : ${chamados}">
+                        <td th:text="${chamado.id}">1</td>
+                        <!-- Usuário que abriu o chamado -->
+                        <td th:text="${chamado.usuario?.nome != null ? chamado.usuario.nome : '-'}">João</td>
+                        <td th:text="${chamado.titulo}">Erro no sistema</td>
+                        <td th:text="${chamado.status}">ABERTO</td>
+                        <!-- Sem usuário atribuído -->
+                        <td>-</td>
+                        <td>
+                            <button>Editar</button>
+                            <button>Excluir</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+
+</html>
