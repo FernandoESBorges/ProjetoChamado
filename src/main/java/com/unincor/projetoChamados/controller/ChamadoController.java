@@ -32,7 +32,7 @@ public class ChamadoController {
 
     @Autowired
     private UsuarioRepository usuarioRepository;
-
+    //aasd
     @GetMapping("/novo")
     public String novo(Model model) {
         Chamado chamado = new Chamado();
